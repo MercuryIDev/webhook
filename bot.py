@@ -1,7 +1,9 @@
 from flask import Flask, request
 import requests
 import os
+from dotenv import load_dotenv
 
+load_dotenv()
 app = Flask(__name__)
 
 BOT_TOKEN = os.environ.get('BOT_TOKEN')

@@ -26,7 +26,7 @@ def webhook():
         
         # Простая логика ответа
         if text == '/start':
-            send_message(chat_id, f"Привет, {user}! Я работаю на Railway 🚀")
+            send_message(chat_id, f"Привет, {user}!")
         else:
             send_message(chat_id, f"Ты написал: {text}")
     
@@ -36,7 +36,6 @@ def send_message(chat_id, text):
     url = f"{TELEGRAM_API}/sendMessage"
     data = {"chat_id": chat_id, "text": text}
     requests.post(url, json=data)
-
 if __name__ == '__main__':
     # Railway автоматически задает PORT
     port = int(os.environ.get('PORT', 5000))
